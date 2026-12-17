@@ -1,4 +1,4 @@
-# Secure Bastion Gateway | Terraform, WireGuard and AWS Network Isolation
+# AWS Secure Private Access: Bastion vs. Session Manager
 
 A short-lived AWS infrastructure lab examining secure access to private EC2 instances, Linux hardening, failure recovery and audit visibility. Terraform provisions the network and instances; WireGuard gates administrative access to the bastion, which provides SSH access to a private target.
 

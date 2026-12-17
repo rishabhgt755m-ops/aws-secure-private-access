@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="790" viewBox="0 0 1440 790">
 <rect width="1440" height="790" fill="#FFFFFF"/>
 <defs><marker id="arrow" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L10 5.5 L1 10" fill="none" stroke="#425E74" stroke-width="1.8" stroke-linecap="round"/></marker></defs>
-<text x="58" y="59" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="700" fill="#183148" text-anchor="start">Secure Bastion Gateway  /  Network architecture</text>
+<text x="58" y="59" font-family="DejaVu Sans,Arial,sans-serif" font-size="32" font-weight="700" fill="#183148" text-anchor="start">Network architecture</text>
 <text x="59" y="91" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" fill="#5B6D80" text-anchor="start">AWS ap-south-1   •   Two Availability Zones   •   One active bastion   •   One NAT instance   •   One private EC2 target</text>
 <path d="M58 112 L1382 112" fill="none" stroke="#9CADBB" stroke-width="1.5" stroke-linecap="round"/>
 <rect x="340" y="165" width="1040" height="557" rx="18" fill="#FFFFFF" stroke="#9CADBB" stroke-width="1.6"/>

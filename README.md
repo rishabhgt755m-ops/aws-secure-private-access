@@ -29,10 +29,13 @@ The bastion's WireGuard ingress was restricted to the administrator's public IPv
 | --- | --- |
 | Networking | Custom VPC; public and private subnets in two Availability Zones; route tables and gateway endpoints |
 | Secure administration | WireGuard VPN to a bastion, with key-based SSH access to a private EC2 target |
+| Alternative administration | AWS Systems Manager Session Manager interactive shell on the private target, with verified CloudWatch session transcript |
 | Bastion replacement | Auto Scaling Group maintaining one bastion, launch template and Elastic IP association |
 | Private egress | NAT instance, source/destination checking disabled; private default routes through the NAT |
 | Access restrictions | Private target SSH allowed from the bastion security group; no public IPv4 on the target |
 | Audit and alerts | CloudTrail, VPC Flow Logs, SSH and WireGuard log metrics, CloudWatch alarms and SNS notifications |
+
+The lab also exercised **two administrative access methods**: VPN-gated SSH through the bastion and an IAM-authorised Session Manager shell. Both worked in their recorded tests. Their access controls, service dependencies and logging differ; see [Bastion versus Session Manager](docs/design-decisions.md#bastion-ssh-versus-aws-systems-manager-session-manager). The later NAT outage tested continued bastion SSH, **not** a simultaneous SSM outage.
 
 ## What the tests showed
 
@@ -44,6 +47,7 @@ The bastion's WireGuard ingress was restricted to the administrator's public IPv
 | NAT recovery | 3/3 HTTPS calls returned HTTP 200 after NAT restart; mean response time ~0.190 seconds |
 | Access independence | SSH to the private target remained available while NAT was stopped |
 | Private ingress | One inbound rule: TCP/22 from the bastion security group; zero public IPv4 CIDR ingress rules |
+| Session Manager | Interactive `ssm-user` shell verified; two CloudWatch events captured command marker and output after logging permission repair |
 | Audit records | CloudTrail delivered audit files; VPC Flow Logs recorded ACCEPT and REJECT traffic; SNS delivery was confirmed during alarm testing |
 | Cleanup | 62 Terraform-managed resources destroyed, all three EC2 instances terminated, and targeted residual-resource checks returned empty results |
 

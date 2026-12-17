@@ -22,6 +22,12 @@ The bastion's WireGuard ingress was restricted to the administrator's public IPv
 
 [View the expanded access path diagram](docs/diagrams/access-path.svg).
 
+### Bastion vs. Session Manager
+
+![Two private EC2 access options: WireGuard bastion SSH and AWS Systems Manager Session Manager](docs/diagrams/private-ec2-access-options.png)
+
+Both methods were implemented and validated against the private EC2 target. WireGuard and SSH provided an access path through the bastion, with target SSH limited to the bastion security group. Session Manager provided a separate IAM-authorised interactive shell, and a CloudWatch transcript captured test command output after session-logging permissions were corrected. During a controlled NAT outage, outbound HTTPS from the private target failed while bastion SSH continued working. **Session Manager was not tested during that outage**, so its availability under those conditions was not directly measured. The lab used NAT for SSM Agent connectivity rather than VPC interface endpoints. See [design decisions](docs/design-decisions.md#bastion-ssh-versus-aws-systems-manager-session-manager) and [validation results](docs/validation-results.md#session-manager-interactive-shell-and-transcript-verification) for evidence and limitations.
+
 
 ## What I built
 
